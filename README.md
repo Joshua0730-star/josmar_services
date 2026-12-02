@@ -5625,3 +5625,70 @@ creacion de nuevas caracteristicas a partir de las existentes. aplicando calculo
 #### Polinomial features
 
 Es crear caracteristicas polinomiales a variables existentes mas importantes e influenciadoras en la prediccion final. esto se hace con el fin de crear relaciones no lineales entre las variables.
+
+## Estructura de un proyecto profesional
+
+es importante destacar que cuando queremos que nuestros serivicios de IA sean usados por cientos o miles de personas debemmos entender que necesitamos construir sistemas robustos, es por ello que vamos a tener 3 aspectos fundamentales (cliente/frontend, Api/enrutador y Backend/microservicios) y para ellos vamos a aislar y tener cada uno de esos aspectos en un repositorio cada uno. es decir, un repo para el frontend, otro para la api y otro para los microservicios. ya que asi tenemos un sistema modular y facil de mantener a largo plazo.
+
+### Anatomia de un Microservicio
+
+1. Debemos sabere que nuestro primer servicio es el de credit_scoring. y como convertimos este perceptron multicapa en un Microservicio?
+
+Pues `lo primero que tenemos que crear es nuestro "api router"`
+
+**Api Router**: Es el punto de entrada a nuestro servicio, aqui evaluamos la peticion y la pasamos a la logica de inferencia.
+
+ejemplo:
+
+```python
+
+@app.post("credit_scoring/mlp_demo")
+```
+
+2. Nuestro servicio debe ser capaz de analizar y establecer que informacion entra y sale de nuestro servicio. debemos validar datos e informacion.
+
+para esto usamos una libreria estandar llamada `pydantic`
+
+**pydantic** es quien valida y convierte automaticamente las variables de entorno y entradas al servicio en valores conocidos para que el sistema funcione con la logica estipulada.
+
+Esta libreria la usamos para validar datos en tiempo de ejecucion
+
+3. Luego de recibir los datos y pasarlos por un estado de validacion viene el paso de pasar los datos a la `Inferencia`.
+
+**La inferencia**: es el paso donde cargamos los artefactos (pesos, sesgos) y tambien preprocesamos los datos y los normalizamos. ya que todos los datos de entrada deben ser normalizados si o si para que nuestra red neuronal funcione. y se hace la prediccion.
+
+4. Respuesta del servicio validada por pydantic para asegurarnos de no romper el funcionamiento del sistema. esto lo hacemos mandando la respuesta al `Api router`
+
+---
+
+## Contenerización
+
+Esto es lo que nos permite llevar nuestro servicio de inteligencia artificial a diferentes ambientes.
+
+Esto nos permite tener un entorno seguro donde no haya colisiones de diferentes sistemas operativos. permitiendo que nuestro servicio funciones en todos los entornos posibles. y en esto **Docker** es el estandar Mundial
+
+Buscamos Almacenar todo nuestro servicio (logica inferencia, api router, etc) en un `Contenedor Docker`. y si el servicio funciona en el contenedor, tenlo seguro que va a funcionar en todos lados
+
+`El DockerFile` es una pieza fundamental de nuestro servicio y su despliegue, ya que su construccion nos garantiza un ambiente confiable para llevar nuestro servicio a cualquier servidor
+
+Una vez contenerizamos nuestra aplicacion estamos seguros de que vamos por buen camino. es importante tener en cuenta que este microservicio es un servicio mas dentro de una plataforma que solucionara un problema en concreto. entonces este servicio debe ir acompañado de una Api Gateway y de un frontend bien elaborado. ya que la forma en que clientes usen el servicio debe ser util y sencilla.
+
+---
+
+### ¿ Que es una Api Gateway y que funciones cumple ?
+
+Este es un elemento muy complejo y vital en cualquier plataforma grande y robusta. Este es un estandar en la industria del desarrollo del software.
+
+Este componente es quien nos enruta a los diferentes servicios, pero ademas tiene otras funcions esenciales como:
+
+1. **Centralizar** : El frontend solo se puede comunicar con el Api Gateway directamente. Es decir, que las peticiones solo iran a un lugar centralizado para tener un orden.
+
+2. **Proteger** : Validamos, autenticamos y limitamos respuestas para hacer un sistema de peticiones robusto. esto nos permite protegernos de ataques y hacer validaciones robustas. especialmente limitar y validar que quien ingresa sea una persona real con verificacion y darle acceso a un numero limitado de peticiones por dia
+
+3. **Optimizar** : Podemos aplicar cache, y transformar respuestas. para hacer el sistema lo mas ligero y rapido posible
+
+4. **Conectar** : Enruta los diferentes sitios de manera adecuada al servicio correspondiente
+
+### Frontend (UX/UI)
+
+Este es el punto de Contacto la cual el cliente podra acceder a los servicios. Esta diseñado para ser rapido, interactivo y facil de mantener. Proporcionando una experiencia de usuario de alta calidad que complementa la potencia del backend y la infraestructura de ML.

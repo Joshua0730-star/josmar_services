@@ -586,7 +586,7 @@ class CreditScoringModelTraining:
         """
         Ejecuta el loop de entrenamiento con early stopping.
         """
-        best_val_loss = float("inf") ### <-- por defecto es el numero infinito para asegura que en la primera epoca se cumpla la condicion
+        best_val_loss = float("inf") ### <-- por defecto es el numero infinito para asegurar que en la primera epoca se cumpla la condicion
         patience_counter = 0 ### para detener el entrenamiento en caso de que la red deje de aprender
         epochs_run = 0 ### <-- almacenara cuantas epocas realmente se ejecutaron
 
@@ -598,15 +598,16 @@ class CreditScoringModelTraining:
             model.train()
             epochs_run = epoch + 1
 
+            ### cada batch
             for i in range(0, len(x_train), self.batch_size):
                 x_batch = x_train[i : i + self.batch_size]
                 y_batch = y_train[i : i + self.batch_size] ### <--- y_batch es el output que queremos predecir
 
-                outputs = model(x_batch) ## mandamos los inputs  al modelo
+                outputs = model(x_batch) ## mandamos los inputs  al modelo (hacemos fordward pass)
                 loss = criterion(outputs, y_batch) ### calculamos el valor de perdida
 
                 optimizer.zero_grad() ## dejamos gradient = 0
-                loss.backward() ## calculamos gradientes en base al error para encontrar cuanto debemos modificarlos y su direccion
+                loss.backward() ## calculamos gradientes en base al error para encontrar cuanto debemos modificarlos y su direccion (que tanto nos equivocamos y que tanto influye cada peso en el valor final)
 
                 nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0) ### limitamos el crecimiento de los gradientes
 
@@ -618,14 +619,14 @@ class CreditScoringModelTraining:
             if scheduler is not None:
                 scheduler.step(val_metrics["loss"])
 
-            self.history["train_loss"].append(train_metrics["loss"])
+            self.history["train_loss"].append(train_metrics["loss"]) ### una lista que contiene todos los vaores de perdida de cada epoca
             self.history["val_loss"].append(val_metrics["loss"])
             self.history["train_acc"].append(train_metrics["accuracy"])
             self.history["val_acc"].append(val_metrics["accuracy"])
             self.history["train_auc"].append(train_metrics["roc_auc"])
             self.history["val_auc"].append(val_metrics["roc_auc"])
 
-            current_lr = optimizer.param_groups[0]["lr"]
+            current_lr = optimizer.param_groups[0]["lr"] ### <-- sacamos la tasa de aprendizaje actual
 
             log.info(
                 f"✔ Epoch [{epoch + 1}/{self.epochs}] "
@@ -659,7 +660,7 @@ class CreditScoringModelTraining:
 
             if val_metrics["loss"] < best_val_loss - self.early_stopping_delta:
                 best_val_loss = val_metrics["loss"]
-                patience_counter = 0
+                patience_counter = 0 ### <-- reseteamos el contador a 0 porque el modelo mejoro y encontro una mejor combinacion de pesos y sesgos donde el valor de perdida es menor que el q estaba registrado
 
                 torch.save(model.state_dict(), best_model_path)
 

@@ -1,8 +1,5 @@
---extra-index-url https://download.pytorch.org/whl/cu130
-
 # PyTorch (CUDA en local / CPU fallback en CI)
-torch==2.12.0
-torchvision==0.27.0
+torch==2.7.1
 
 # Core Machine Learning & Data Science (Compatibles con Python 3.11)
 numpy>=1.26.0,<2.0.0

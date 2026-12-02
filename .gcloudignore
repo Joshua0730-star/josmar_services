@@ -1,0 +1,15 @@
+.git/
+.vscode/
+.venv/
+**/.venv/
+python/credit_scoring/reports/
+python/credit_scoring/tests/
+python/credit_scoring/config/
+python/credit_scoring/mlruns/
+python/credit_scoring/artifacts/
+python/credit_scoring/datasets/
+datasets/
+python/shared/
+container_images/
+**/__pycache__/
+**/*.pyc

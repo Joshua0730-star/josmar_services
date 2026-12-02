@@ -53,7 +53,7 @@ class CreditScoringModel(nn.Module):
             layers.append(nn.Dropout(dropout_rate))
 
             ## output size --> input size
-            input_size = layer_size ## 64
+            input_size = layer_size ## 64 (el numero de neuronas de la capa oculta )
 
         ## output layer 
         layers.append(nn.Linear(input_size, 1))
