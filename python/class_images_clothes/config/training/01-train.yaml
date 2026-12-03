@@ -1,0 +1,12 @@
+seed: 42
+
+data:
+  batch_size: 32
+
+model:
+  dropout_rate: 0.2
+  activation_fn: ReLU
+
+training:
+  epochs: 10
+  learning_rate: 0.001

@@ -10,6 +10,5 @@ python/credit_scoring/artifacts/
 python/credit_scoring/datasets/
 datasets/
 python/shared/
-container_images/
 **/__pycache__/
 **/*.pyc

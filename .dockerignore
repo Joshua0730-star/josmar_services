@@ -11,4 +11,6 @@ reports
 config/training
 mlruns
 artifacts
-container_images
+python/class_images_clothes/data/
+python/class_images_clothes/config/
+python/class_images_clothes/.venv/

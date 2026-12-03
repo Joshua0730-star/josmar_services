@@ -1,17 +1,24 @@
-FROM python:3.12-slim
+FROM python:3.12-slim AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /build
+COPY container_images/credit_scoring_service/requirements.txt ./requirements.txt
+RUN python -m pip install --upgrade pip \
+    && python -m pip install --prefix=/install -r requirements.txt
+
+FROM python:3.12-slim AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app \
+    PORT=8080
 
 WORKDIR /app
-
-COPY python/credit_scoring/requirements.cloudrun.txt ./requirements.txt
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu \
-    && pip install --no-cache-dir -r requirements.txt
-
+COPY --from=builder /install /usr/local
 COPY python/credit_scoring ./
 
-ENV PORT=8080
 EXPOSE 8080
 CMD ["sh", "-c", "uvicorn src.server.app:app --host 0.0.0.0 --port ${PORT}"]
