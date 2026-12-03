@@ -5,7 +5,6 @@ python/credit_scoring/src/server/app.py:  uses FastAPI to create the /predict en
 import os
 import sys
 import logging as log
-from uuid import uuid4
 
 
 
