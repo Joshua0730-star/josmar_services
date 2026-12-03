@@ -1,14 +1,7 @@
 ## orquestar todos los modulos
 from pathlib import Path
 import torch
-import yaml
-import torch.nn as nn
-import torch.optim as optim
-
-from src.processing.load_data import load_dataset
 from src.training.model import ImagesModel
-from src.training.train import set_seed, train_model, evaluate_model
-from src.utils.plots import plot_predictions
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent ### class_images/
@@ -41,6 +34,13 @@ def get_config(config_path):
 
 
 def main():
+    import yaml
+    import torch.nn as nn
+    import torch.optim as optim
+    from src.processing.load_data import load_dataset
+    from src.training.train import set_seed, train_model, evaluate_model
+    from src.utils.plots import plot_predictions
+
     ### se obtiene el nombre del archivo de configuracion 1.
 
     config, seed = get_config(CONFIG_PATH)
